@@ -162,6 +162,61 @@ export interface CoachProfile {
   }[]
 }
 
+export type ShopCategory = 'ALL' | 'APPAREL' | 'HEADWEAR' | 'ACCESSORIES'
+
+export interface ShopItem {
+  id: string
+  name: string
+  price: string
+  category: Exclude<ShopCategory, 'ALL'>
+  image: string
+}
+
+export const SHOP_ITEMS: ShopItem[] = [
+  {
+    id: 'black-tshirt',
+    name: 'HEAVYWEIGHT BLACK TEE',
+    price: '$45',
+    category: 'APPAREL',
+    image: '/media/shop-tee-black.jpg',
+  },
+  {
+    id: 'white-tshirt',
+    name: 'HEAVYWEIGHT WHITE TEE',
+    price: '$45',
+    category: 'APPAREL',
+    image: '/media/shop-tee-white.jpg',
+  },
+  {
+    id: 'hoodie',
+    name: 'HEAVYWEIGHT FLEECE HOODIE',
+    price: '$85',
+    category: 'APPAREL',
+    image: '/media/shop-hoodie.jpg',
+  },
+  {
+    id: 'snapback-cap',
+    name: 'STRUCTURED SNAPBACK CAP',
+    price: '$38',
+    category: 'HEADWEAR',
+    image: '/media/shop-cap.jpg',
+  },
+  {
+    id: 'steel-shaker',
+    name: 'INSULATED STEEL SHAKER',
+    price: '$32',
+    category: 'ACCESSORIES',
+    image: '/media/shop-shaker.jpg',
+  },
+  {
+    id: 'lifting-kit',
+    name: 'LEVER BELT & WRIST WRAPS',
+    price: '$110',
+    category: 'ACCESSORIES',
+    image: '/media/shop-gear.jpg',
+  },
+]
+
 export const PT_COACHES: CoachProfile[] = [
   {
     location: 'Aangi Heights',

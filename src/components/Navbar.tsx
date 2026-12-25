@@ -6,6 +6,7 @@ interface NavbarProps {
   onNavigateHome: () => void
   onOpenMemberships: () => void
   onOpenPersonalTraining: () => void
+  onOpenShop: () => void
   onOpenModal: (modal: ModalType) => void
   onOpenTour: () => void
 }
@@ -15,6 +16,7 @@ export function Navbar({
   onNavigateHome,
   onOpenMemberships,
   onOpenPersonalTraining,
+  onOpenShop,
   onOpenModal,
   onOpenTour,
 }: NavbarProps) {
@@ -123,7 +125,7 @@ export function Navbar({
         <button
           type="button"
           className="glass-btn shop-btn"
-          onClick={() => onOpenModal('shop')}
+          onClick={onOpenShop}
         >
           <svg
             width="15"

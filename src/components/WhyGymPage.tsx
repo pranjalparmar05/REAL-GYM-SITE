@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { MANTRA_LINES, PILLARS, STAT_CARDS } from '../data/gymData'
 
 export function WhyGymPage() {
   const [inView, setInView] = useState(false)
-  const [activeMantraIndex, setActiveMantraIndex] = useState(1)
   const sectionRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -16,78 +14,58 @@ export function WhyGymPage() {
           setInView(true)
         }
       },
-      { threshold: 0.16 }
+      { threshold: 0.14 }
     )
 
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveMantraIndex((prev) => (prev + 1) % MANTRA_LINES.length)
-    }, 1800)
-    return () => window.clearInterval(interval)
-  }, [])
-
   return (
     <section
       ref={sectionRef}
       id="why-gymbvn"
-      className={`why-section ${inView ? 'in-view' : ''}`}
+      className={`choose-section ${inView ? 'in-view' : ''}`}
     >
-      <div className="why-container">
-        <div className="why-badge">
-          <span className="why-badge-dot" aria-hidden="true" />
-          <span>WHY GYMBVN</span>
-        </div>
+      <div className="choose-container">
+        <h2 className="choose-heading">
+          Why Choose <span className="choose-accent">GYMBVN?</span>
+        </h2>
 
-        <div className="why-header-row">
-          <p className="why-lead">
-            An old-school iron paradise, built for people who came to lift.
-          </p>
-
-          <div
-            className="why-mantra"
-            aria-label="Train Better. Feel Better. Live Better."
-          >
-            {MANTRA_LINES.map((line, idx) => (
-              <span
-                key={line}
-                className={`mantra-line ${activeMantraIndex === idx ? 'is-active' : ''}`}
-              >
-                {line}
-              </span>
-            ))}
+        {/* Row 1: Expert Trainers (Text Left, Image Right) */}
+        <div className="choose-row">
+          <div className="choose-text">
+            <h3 className="choose-title">Expert Trainers</h3>
+            <p className="choose-desc">
+              Train with verified coaches who tailor lifting mechanics,
+              conditioning, and recovery plans around your schedule.
+            </p>
+          </div>
+          <div className="choose-media">
+            <img
+              src="/media/why-trainers.avif"
+              alt="Expert trainer coaching athlete at GYMBVN"
+              className="choose-img"
+            />
           </div>
         </div>
 
-        <div className="why-pillars">
-          {PILLARS.map((pillar) => (
-            <div key={pillar.num} className="pillar-item">
-              <span className="pillar-num">{pillar.num}</span>
-              <h3 className="pillar-title">{pillar.title}</h3>
-              <p className="pillar-desc">{pillar.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="why-cards-grid">
-          {STAT_CARDS.map((card) => (
-            <article key={card.id} className={`stat-card stat-card--${card.id}`}>
-              <img
-                src={card.image}
-                alt={card.caption}
-                className="stat-card-img"
-              />
-              <div className="stat-card-overlay">
-                <div className="stat-card-box">
-                  <p className="stat-card-value">{card.value}</p>
-                  <p className="stat-card-caption">{card.caption}</p>
-                </div>
-              </div>
-            </article>
-          ))}
+        {/* Row 2: Modern Equipment (Image Left, Text Right) */}
+        <div className="choose-row choose-row--reverse">
+          <div className="choose-media">
+            <img
+              src="/media/why-equipment.avif"
+              alt="Modern gym equipment floor at GYMBVN"
+              className="choose-img"
+            />
+          </div>
+          <div className="choose-text">
+            <h3 className="choose-title">Modern Equipment</h3>
+            <p className="choose-desc">
+              Calibrated racks, commercial free weights, and cardio machines
+              engineered for smooth resistance and longevity.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -8,10 +8,17 @@ import { StatementPage } from './components/StatementPage'
 import { PricePage } from './components/PricePage'
 import { MembershipsPage } from './components/MembershipsPage'
 import { PersonalTrainingPage } from './components/PersonalTrainingPage'
+import { ShopPage } from './components/ShopPage'
+import { BookTourPage } from './components/BookTourPage'
 import { Footer } from './components/Footer'
 import { InfoModal } from './components/InfoModal'
 
-type ActivePage = 'home' | 'memberships' | 'personal-training'
+type ActivePage =
+  | 'home'
+  | 'memberships'
+  | 'personal-training'
+  | 'shop'
+  | 'book-tour'
 
 export function App() {
   const [activePage, setActivePage] = useState<ActivePage>('home')
@@ -37,9 +44,8 @@ export function App() {
     setActiveModal('locations')
   }
 
-  const openTourModal = () => {
-    setTourSubmitted(false)
-    setActiveModal('tour')
+  const openTourPage = () => {
+    navigateTo('book-tour')
   }
 
   return (
@@ -49,20 +55,21 @@ export function App() {
         onNavigateHome={() => navigateTo('home')}
         onOpenMemberships={() => navigateTo('memberships')}
         onOpenPersonalTraining={() => navigateTo('personal-training')}
+        onOpenShop={() => navigateTo('shop')}
         onOpenModal={(modal) => {
           if (activePage !== 'home') {
             setActivePage('home')
           }
           setActiveModal(modal)
         }}
-        onOpenTour={openTourModal}
+        onOpenTour={openTourPage}
       />
 
       {activePage === 'home' && (
         <>
           <HeroPage
             onSelectLocation={openLocationModal}
-            onOpenTour={openTourModal}
+            onOpenTour={openTourPage}
             onOpenMemberships={() => navigateTo('memberships')}
           />
 
@@ -70,27 +77,33 @@ export function App() {
 
           <StatementPage />
 
-          <PricePage onSelectPlan={() => openTourModal()} />
+          <PricePage onSelectPlan={openTourPage} />
         </>
       )}
 
       {activePage === 'memberships' && (
         <MembershipsPage
-          onSelectPlan={() => openTourModal()}
-          onBookTour={openTourModal}
+          onSelectPlan={openTourPage}
+          onBookTour={openTourPage}
           onOpenPersonalTraining={() => navigateTo('personal-training')}
         />
       )}
 
       {activePage === 'personal-training' && (
-        <PersonalTrainingPage onBookConsult={openTourModal} />
+        <PersonalTrainingPage onBookConsult={openTourPage} />
       )}
+
+      {activePage === 'shop' && (
+        <ShopPage onSelectProduct={() => setActiveModal('shop')} />
+      )}
+
+      {activePage === 'book-tour' && <BookTourPage />}
 
       <Footer
         onNavigateHome={() => navigateTo('home')}
         onOpenMemberships={() => navigateTo('memberships')}
         onOpenPersonalTraining={() => navigateTo('personal-training')}
-        onOpenTour={openTourModal}
+        onOpenTour={openTourPage}
       />
 
       <InfoModal
@@ -98,9 +111,10 @@ export function App() {
         tourSubmitted={tourSubmitted}
         onClose={() => setActiveModal(null)}
         onSubmitTour={() => setTourSubmitted(true)}
-        onOpenModal={setActiveModal}
+        onOpenLocations={() => setActiveModal('locations')}
         onOpenMemberships={() => navigateTo('memberships')}
         onOpenPersonalTraining={() => navigateTo('personal-training')}
+        onOpenShop={() => navigateTo('shop')}
       />
     </div>
   )

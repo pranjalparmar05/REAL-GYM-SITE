@@ -1,5 +1,5 @@
 interface BrandLogoProps {
-  variant: 'nav' | 'hero'
+  variant: 'nav' | 'hero' | 'footer'
 }
 
 export function BrandLogo({ variant }: BrandLogoProps) {

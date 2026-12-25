@@ -5,9 +5,10 @@ interface InfoModalProps {
   tourSubmitted: boolean
   onClose: () => void
   onSubmitTour: () => void
-  onOpenModal: (modal: ModalType) => void
+  onOpenLocations: () => void
   onOpenMemberships: () => void
   onOpenPersonalTraining: () => void
+  onOpenShop: () => void
 }
 
 export function InfoModal({
@@ -15,9 +16,10 @@ export function InfoModal({
   tourSubmitted,
   onClose,
   onSubmitTour,
-  onOpenModal,
+  onOpenLocations,
   onOpenMemberships,
   onOpenPersonalTraining,
+  onOpenShop,
 }: InfoModalProps) {
   if (!activeModal) return null
 
@@ -135,7 +137,7 @@ export function InfoModal({
               <button
                 type="button"
                 className="glass-btn"
-                onClick={() => onOpenModal('locations')}
+                onClick={onOpenLocations}
               >
                 Locations
               </button>
@@ -156,7 +158,7 @@ export function InfoModal({
               <button
                 type="button"
                 className="glass-btn"
-                onClick={() => onOpenModal('shop')}
+                onClick={onOpenShop}
               >
                 Shop
               </button>

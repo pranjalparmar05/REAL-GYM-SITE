@@ -264,6 +264,12 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
+.location-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .location-link {
   background: none;
   border: none;
@@ -1658,8 +1664,8 @@
   }
 
   .top-nav {
-    grid-template-columns: auto 1fr auto;
-    padding: 14px 18px;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 12px 16px;
   }
 
   .nav-left {
@@ -1668,6 +1674,7 @@
 
   .mobile-menu-btn {
     display: inline-flex;
+    justify-self: start;
   }
 
   .glass-icon-btn:not(.mobile-menu-btn),
@@ -1682,12 +1689,19 @@
   }
 
   .why-section {
-    padding: 88px 20px 64px;
+    padding: 68px 20px 56px;
   }
 
   .why-header-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 28px;
+  }
+
+  .why-lead {
+    padding-bottom: 0;
+    max-width: 100%;
   }
 
   .why-mantra {
@@ -1704,28 +1718,199 @@
     transform: translateX(6px);
   }
 
-  .why-pillars,
+  .why-pillars {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 0 36px;
+  }
+
   .why-cards-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .why-section.in-view .stat-card--1,
   .why-section.in-view .stat-card--2,
   .why-section.in-view .stat-card--3 {
     margin-top: 0;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.8;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 12px 14px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-mark--nav {
+    font-size: 17px;
+  }
+
+  .nav-tour-btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .hero-content {
+    padding: 92px 18px 48px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+
+  .brand-mark--hero {
+    font-size: clamp(46px, 14vw, 68px);
+  }
+
+  .hero-locations {
+    gap: 8px 10px;
+    font-size: 12px;
+    margin-bottom: 28px;
+  }
+
+  .location-item {
+    gap: 10px;
+  }
+
   .hero-actions {
     width: 100%;
     flex-direction: column;
+    gap: 10px;
   }
 
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
     max-width: 280px;
+    height: 44px;
+  }
+
+  .statement-section {
+    padding: 36px 0 56px;
+  }
+
+  .statement-band {
+    min-height: 34vh;
+    padding: 64px 20px;
+  }
+
+  .statement-text {
+    font-size: clamp(19px, 5.2vw, 26px);
+  }
+
+  .rates-section {
+    padding: 56px 16px 72px;
+  }
+
+  .rates-header {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .rates-tab {
+    height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .rate-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 18px 16px;
+  }
+
+  .rate-plan {
+    font-size: 14px;
+  }
+
+  .rate-amount {
+    font-size: 20px;
+  }
+
+  .rate-details {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+
+  .rate-action {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    margin-top: 4px;
+  }
+
+  .rate-btn-primary,
+  .rate-btn-secondary {
+    width: 100%;
+  }
+
+  .rates-card-footer {
+    padding: 16px;
+  }
+
+  .pt-section {
+    padding: 56px 16px 72px;
+  }
+
+  .pt-section.pt-page-view {
+    padding-top: 88px;
+  }
+
+  .pt-lead {
+    margin-bottom: 28px;
+  }
+
+  .pt-video-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .pt-video-overlay {
+    padding: 16px;
+  }
+
+  .pt-play-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .pt-coach-footer {
+    padding: 20px 0 48px;
+    gap: 18px;
+  }
+
+  .pt-consult-btn {
+    width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 46px;
+    padding: 12px 16px;
+  }
+
+  .pt-cta-block {
+    margin-top: 56px;
+    padding: 28px 8px 12px;
+  }
+
+  .modal-card {
+    padding: 22px 18px;
+    max-height: 88svh;
+    overflow-y: auto;
+  }
+
+  .site-footer {
+    padding: 48px 20px 28px;
+  }
+
+  .footer-top {
+    gap: 24px;
+    padding-bottom: 32px;
   }
 }

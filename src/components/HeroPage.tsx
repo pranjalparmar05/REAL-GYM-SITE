@@ -61,10 +61,7 @@ export function HeroPage({
 
         <nav className="hero-locations" aria-label="Gym locations">
           {LOCATIONS.map((loc, index) => (
-            <span
-              key={loc.name}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '14px' }}
-            >
+            <span key={loc.name} className="location-item">
               <button
                 type="button"
                 className="location-link"

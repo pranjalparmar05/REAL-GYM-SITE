@@ -8,6 +8,7 @@ import { StatementPage } from './components/StatementPage'
 import { PricePage } from './components/PricePage'
 import { MembershipsPage } from './components/MembershipsPage'
 import { PersonalTrainingPage } from './components/PersonalTrainingPage'
+import { Footer } from './components/Footer'
 import { InfoModal } from './components/InfoModal'
 
 type ActivePage = 'home' | 'memberships' | 'personal-training'
@@ -84,6 +85,13 @@ export function App() {
       {activePage === 'personal-training' && (
         <PersonalTrainingPage onBookConsult={openTourModal} />
       )}
+
+      <Footer
+        onNavigateHome={() => navigateTo('home')}
+        onOpenMemberships={() => navigateTo('memberships')}
+        onOpenPersonalTraining={() => navigateTo('personal-training')}
+        onOpenTour={openTourModal}
+      />
 
       <InfoModal
         activeModal={activeModal}
